@@ -995,6 +995,7 @@ fn create_action_entry_for_menu(
                         &db_manager,
                         &file,
                     );
+                   drawing_area_ref.grab_focus();
                 }
             ))
             .build();
