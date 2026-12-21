@@ -872,6 +872,8 @@ fn open_file_action_with_dialog(
                     return;
                 }
 
+                file_dialog.close();
+
                 open_file_for_action(
                     &app,
                     &window,
@@ -885,8 +887,14 @@ fn open_file_action_with_dialog(
                     &db_manager,
                     &file,
                 );
+
+                glib::idle_add_local_once(glib::clone!(
+                    #[weak] drawing_area_ref,
+                    move || {
+                        drawing_area_ref.grab_focus();
+                    }
+                ));
             }
-            file_dialog.close();
         }
     ));
 
@@ -1562,6 +1570,7 @@ impl MainWindow {
         spinner.set_valign(gtk::Align::Center);
 
         let drawing_area = gtk::DrawingArea::builder()
+            .focusable(true)
             .hexpand_set(true)
             .vexpand_set(true)
             .halign(gtk::Align::Fill)
